@@ -66,7 +66,7 @@ export function Portal({ open, onOpen }: { open: boolean; onOpen: () => void }) 
             aria-label="Open the invitation"
           >
             <span className="portal-plate">
-              <b lang="gu">પધારો</b>
+           <b>Welcome</b>
               <em>Tap to open the doors</em>
             </span>
           </button>
