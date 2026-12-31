@@ -23,7 +23,7 @@ export const wedding = {
       name: "Maansi",
       study: "M.B.A. Marketing",
       child: "Daughter of",
-      parents: ["Pragna Ben"],
+      parents: ["Pragna Ben Jitesh Gosrani "],
       grandchild: "Granddaughter of",
       grandparent: "Matrushri Savitaben Devshi Gosrani",
       village: "Sodasla",
