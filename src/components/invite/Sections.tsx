@@ -93,7 +93,6 @@ export function Families() {
         <article key={person.name} className="family-card">
           <img src={frame} alt="" loading="lazy" className="absolute inset-0 size-full" />
           <div className="family-words">
-            <p className="text-xl italic text-ink-soft">Chi.</p>
             <h2 className="family-name">{person.name}</h2>
             <p className="text-ink-soft">{person.study}</p>
             <div className="family-rule" aria-hidden="true" />
@@ -236,7 +235,6 @@ export function Hosts() {
         {wedding.hosts.map((h) => (
           <li key={h.name} data-reveal>
             <span className="font-display text-[1.6rem] leading-tight md:text-4xl">
-              <small className="mr-1.5 font-text text-base italic text-gold-pale">A.Sou.</small>
               {h.name}
             </span>
             {h.relation && (
