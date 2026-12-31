@@ -1,0 +1,923 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --font-display: "Elsie Swash Caps", serif;
+  --font-text: "Rasa", serif;
+  --font-gujarati: "Kumar One", serif;
+  --font-shloka: "Tiro Devanagari Sanskrit", serif;
+  --font-note: "Farsan", cursive;
+  --color-maroon: var(--maroon);
+  --color-gold: var(--gold);
+  --color-gold-pale: var(--gold-pale);
+  --color-ink-soft: var(--ink-soft);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.93 0.036 86);
+  --foreground: oklch(0.33 0.055 40);
+  --card: oklch(0.96 0.026 86);
+  --card-foreground: oklch(0.33 0.055 40);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.36 0.115 18);
+  --primary-foreground: oklch(0.95 0.035 86);
+  --secondary: oklch(0.89 0.045 84);
+  --secondary-foreground: oklch(0.33 0.055 40);
+  --muted: oklch(0.89 0.045 84);
+  --muted-foreground: oklch(0.45 0.055 48);
+  --accent: oklch(0.88 0.06 82);
+  --accent-foreground: oklch(0.33 0.055 40);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.76 0.075 80);
+  --input: oklch(0.76 0.075 80);
+  --ring: oklch(0.6 0.11 75);
+  --maroon: oklch(0.36 0.115 18);
+  --maroon-deep: oklch(0.27 0.085 16);
+  --gold: oklch(0.76 0.105 82);
+  --gold-pale: oklch(0.86 0.065 84);
+  --ink-soft: oklch(0.45 0.055 48);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.93 0.036 86);
+  --sidebar-foreground: oklch(0.33 0.055 40);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Rasa", serif;
+    font-size: 1.0625rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ---------- The invitation ---------- */
+
+main {
+  overflow-x: clip;
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 8.6vw, 4.5rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.maroon {
+  background: radial-gradient(120% 60% at 50% 30%, var(--maroon), var(--maroon-deep));
+  color: var(--primary-foreground);
+}
+
+/* Doors and arch. The scene keeps the 9:16 artwork ratio; every part is placed in % of it. */
+.portal {
+  --p: 0;
+  height: 100svh;
+}
+.portal[data-open="true"] {
+  height: 200svh;
+}
+.portal-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  place-content: center;
+}
+.portal-lake {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+.portal-scene {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 56.25svh;
+
+  aspect-ratio: 9 / 16;
+  container-type: size;
+  box-shadow: 0 0 6svh color-mix(in oklab, var(--maroon-deep) 38%, transparent);
+  transform: scale(calc(1 + var(--p) * var(--p) * 2.6));
+  transform-origin: 50% 54%;
+  will-change: transform;
+}
+.portal-words {
+  position: absolute;
+  inset: 22.5% 20% 0;
+  text-align: center;
+  color: var(--maroon);
+  opacity: calc(1 - var(--p) * 2.6);
+}
+.portal-ganesha {
+  width: 26cqw;
+  margin: 0 auto;
+}
+.portal-shubh {
+  font-family: var(--font-gujarati);
+  font-size: 4.3cqw;
+  margin-top: 2.5cqw;
+  color: var(--ink-soft);
+}
+.portal-names {
+  font-family: var(--font-display);
+  font-size: 15cqw;
+  line-height: 0.86;
+  margin-top: 2.5cqw;
+}
+.portal-names span {
+  display: block;
+}
+.portal-names .portal-amp {
+  font-size: 9cqw;
+  line-height: 0.95;
+  color: oklch(0.6 0.12 68);
+}
+.portal-date {
+  margin-top: 4.5cqw;
+  font-size: max(4.1cqw, 1rem);
+  line-height: 1.35;
+  color: var(--foreground);
+}
+.portal-words > * {
+  opacity: 0;
+  transform: translateY(2.4cqw);
+}
+[data-open="true"] .portal-words > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 1.3s ease 2s,
+    transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 2s;
+}
+[data-open="true"] .portal-words > :nth-child(n + 2) {
+  transition-delay: 2.4s;
+}
+[data-open="true"] .portal-words > :nth-child(n + 4) {
+  transition-delay: 2.9s;
+}
+.portal-front {
+  position: absolute;
+  inset: 0;
+  perspective: 190cqw;
+  perspective-origin: 50% 52%;
+}
+[data-open="true"] .portal-front {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1.1s ease 2s,
+    visibility 0s 3.2s;
+}
+.portal-glow {
+  position: absolute;
+  inset: 25% 23% 9%;
+  background: radial-gradient(closest-side, oklch(0.97 0.09 92), transparent);
+  opacity: 0;
+}
+[data-open="true"] .portal-glow {
+  opacity: 0.95;
+  transition: opacity 0.9s ease 0.8s;
+}
+.door {
+  position: absolute;
+  top: 24.74%;
+  width: 26.94%;
+  height: 66.15%;
+  max-width: none;
+  transition: transform 2.2s cubic-bezier(0.55, 0.05, 0.2, 1) 0.75s;
+}
+.door-left {
+  left: 23.06%;
+  transform-origin: 0 50%;
+}
+.door-right {
+  left: 50%;
+  transform-origin: 100% 50%;
+}
+[data-open="true"] .door-left {
+  transform: rotateY(84deg);
+}
+[data-open="true"] .door-right {
+  transform: rotateY(-84deg);
+}
+.medallion {
+  position: absolute;
+  left: 42.78%;
+  top: 54.84%;
+  width: 14.44%;
+}
+[data-open="true"] .medallion {
+  transform: rotate(360deg);
+  opacity: 0;
+  transition:
+    transform 0.75s cubic-bezier(0.5, 0, 0.3, 1),
+    opacity 0.01s linear 0.75s;
+}
+.portal-button {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+.portal-button:focus-visible {
+  outline-offset: -8px;
+}
+.portal-plate {
+  position: absolute;
+  left: 50%;
+  top: 71%;
+  translate: -50% -50%;
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.75rem 1.5rem 0.6rem;
+  white-space: nowrap;
+  color: var(--gold-pale);
+  background: var(--maroon-deep);
+  border: 1px solid var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+  animation: breathe 2.8s ease-in-out infinite;
+}
+.portal-plate b {
+  font-family: var(--font-gujarati);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.portal-plate em {
+  font-size: 1.05rem;
+}
+@keyframes breathe {
+  50% {
+    box-shadow: 0 0 2.4rem 0.2rem color-mix(in oklab, var(--gold) 55%, transparent);
+  }
+}
+.portal-scroll {
+  position: absolute;
+  bottom: 3.2svh;
+  z-index: 1;
+  padding: 0.35rem 1.1rem 0.25rem;
+  background: color-mix(in oklab, var(--card) 88%, transparent);
+  font-size: 1.05rem;
+  font-style: italic;
+  opacity: 0;
+  text-align: center;
+}
+.portal-scroll i {
+  display: block;
+  width: 1px;
+  height: 1.4rem;
+  margin: 0.1rem auto 0.2rem;
+  background: var(--maroon);
+  transform-origin: top;
+  animation: thread 2s ease-in-out infinite;
+}
+@keyframes thread {
+  0% {
+    transform: scaleY(0);
+  }
+  60%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+[data-open="true"] .portal-scroll {
+  opacity: calc(1 - var(--p) * 9);
+  transition: opacity 0.6s ease;
+  animation: hint 0.8s ease 3.6s backwards;
+}
+@keyframes hint {
+  from {
+    opacity: 0;
+  }
+}
+.portal-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--background);
+  opacity: calc((var(--p) - 0.38) * 2.8);
+}
+
+/* Things that arrive as they are reached */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(1.6rem);
+  transition:
+    opacity 1s ease,
+    transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* The clip sits on the image, not the observed box: a fully clipped box never counts as seen. */
+[data-reveal="bloom"] img {
+  clip-path: inset(0 50%);
+  transition: clip-path 1.5s cubic-bezier(0.4, 0, 0.1, 1);
+}
+[data-reveal="bloom"].seen img {
+  clip-path: inset(0);
+}
+[data-reveal="window"] {
+  transform: scale(0.88);
+  transform-origin: 50% 100%;
+}
+[data-reveal="note"] {
+  transform: rotate(9deg) translateY(3rem);
+}
+[data-reveal].seen {
+  opacity: 1;
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.divider {
+  width: min(88vw, 38rem);
+  margin: 2rem auto;
+}
+.invocations {
+  margin-top: 2rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+@media (min-width: 768px) {
+  .invocations {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 2.2rem;
+    max-width: 50rem;
+    margin-inline: auto;
+    font-size: 1.2rem;
+  }
+}
+.invite-text {
+  max-width: 27em;
+  font-weight: 700;
+  margin: 0 auto;
+  font-size: clamp(1.5rem, 5.8vw, 2.2rem);
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+.invite-text strong {
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+/* The couple, seen through palace windows */
+.couple {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 0 1rem 3.5rem;
+}
+.couple .jharokha {
+  width: 100%;
+}
+.couple .jharokha-in {
+  position: relative;
+}
+.couple .jharokha-in img {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+.couple-main {
+  grid-column: 1 / -1;
+  aspect-ratio: 3 / 5;
+}
+.couple-main img {
+  object-position: 50% 100%;
+}
+.couple-left img {
+  object-position: 50% 30%;
+}
+.couple-right {
+  margin-top: 2.5rem;
+}
+.couple-right img {
+  object-position: 50% 60%;
+}
+.couple-words {
+  position: absolute;
+  inset: 18% 0 auto;
+  text-align: center;
+  color: var(--maroon);
+  font-size: 1.35rem;
+  font-style: italic;
+}
+.couple-words h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 9.6vw, 2.9rem);
+  font-style: normal;
+  line-height: 1.1;
+}
+@media (min-width: 900px) {
+  .couple {
+    grid-template-columns: 1fr 1.5fr 1fr;
+    align-items: end;
+    gap: 2.5rem;
+    padding: 0 2.5rem 7rem;
+  }
+  .couple-main {
+    grid-area: 1 / 2;
+  }
+  .couple-left {
+    grid-area: 1 / 1;
+  }
+  .couple-right {
+    grid-area: 1 / 3;
+    margin: 0 0 5rem;
+  }
+}
+
+/* Family cards: stacked and sliding on phones, side by side on wide screens */
+.families {
+  --card-w: min(92vw, 26rem, 54svh);
+  display: grid;
+  justify-content: center;
+  gap: 3rem;
+  padding-bottom: 3.5rem;
+}
+.family-card {
+  position: sticky;
+  top: max(0.5rem, calc((100svh - var(--card-w) * 1.7778) / 2));
+  width: var(--card-w);
+  aspect-ratio: 9 / 16;
+  container-type: size;
+  box-shadow: 0 -0.5rem 2.5rem color-mix(in oklab, var(--maroon-deep) 24%, transparent);
+}
+.family-words {
+  position: absolute;
+  inset: 19% 12% 11%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: max(1rem, 4.4cqw);
+  line-height: 1.3;
+}
+.family-name {
+  font-family: var(--font-display);
+  font-size: 19cqw;
+  line-height: 1.05;
+  color: var(--maroon);
+}
+.family-rule {
+  width: 0.55rem;
+  height: 0.55rem;
+  rotate: 45deg;
+  margin: 5cqw 0;
+  background: var(--gold);
+}
+.family-label {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.family-parents {
+  font-size: 6.1cqw;
+  line-height: 1.25;
+}
+.family-elders {
+  max-width: 13em;
+  font-size: 5.3cqw;
+  line-height: 1.25;
+}
+.family-weds {
+  display: none;
+}
+@media (min-width: 900px) {
+  .families {
+    --card-w: min(38vw, 27rem);
+    grid-template-columns: repeat(2, var(--card-w));
+    gap: 9rem;
+  }
+  .family-card {
+    position: relative;
+    top: 0;
+  }
+  .family-card + .family-card {
+    margin-top: 5rem;
+  }
+  .family-weds {
+    display: block;
+    position: absolute;
+    left: calc(100% + 4.5rem);
+    top: 54%;
+    translate: -50% -50%;
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--maroon);
+  }
+}
+
+/* The date under the marigolds */
+.date-bed {
+  position: relative;
+  width: min(100%, 38rem);
+  margin: 2.75rem auto 0;
+}
+.date-face {
+  position: relative;
+  padding: 2.6rem 1rem 2.2rem;
+  background: var(--card);
+  color: var(--maroon);
+  outline: 1px solid var(--gold);
+  outline-offset: 6px;
+}
+.date-number {
+  font-family: var(--font-display);
+  font-size: clamp(9rem, 40vw, 13rem);
+  line-height: 0.9;
+  font-variant-numeric: lining-nums;
+}
+.date-number sup {
+  position: relative;
+  top: -1.1em;
+  font-size: 0.24em;
+  line-height: 0;
+  vertical-align: baseline;
+}
+.date-bed canvas {
+  position: absolute;
+  inset: -34px;
+  width: calc(100% + 68px);
+  height: calc(100% + 68px);
+  max-width: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.date-bed[data-revealed="true"] canvas {
+  pointer-events: none;
+}
+.quiet-link {
+  margin-top: 2.6rem;
+  padding: 0.5rem;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--gold-pale);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+  transition: opacity 0.6s;
+}
+.quiet-link[data-gone="true"] {
+  opacity: 0;
+}
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  max-width: 34rem;
+  margin: 1.5rem auto 0;
+  font-size: clamp(1.15rem, 4.6vw, 1.6rem);
+  font-style: italic;
+  color: var(--gold-pale);
+}
+.countdown b {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 400;
+  display: block;
+  font-size: 2.5em;
+  line-height: 1.1;
+  font-variant-numeric: lining-nums;
+  color: var(--primary-foreground);
+}
+.countdown-end {
+  grid-column: 1 / -1;
+}
+
+/* The day, strung on a garland */
+.moments {
+  --p: 0;
+  position: relative;
+  max-width: 62rem;
+  margin: 3.5rem auto 0;
+  display: grid;
+  gap: 4.5rem;
+}
+.moments-garland {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 26px;
+  margin-left: -13px;
+  background-size: 26px auto;
+  background-repeat: repeat-y;
+  clip-path: inset(0 0 calc(100% - var(--p) * 100%) 0);
+  filter: drop-shadow(0 2px 2px color-mix(in oklab, var(--maroon-deep) 35%, transparent));
+}
+.moment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.75rem;
+  align-items: center;
+}
+.moment:nth-child(odd) .jharokha {
+  order: 2;
+}
+.moment:nth-child(even) .moment-words {
+  text-align: left;
+}
+.moment:nth-child(odd) .moment-words {
+  text-align: right;
+}
+.jharokha {
+  aspect-ratio: 4 / 5.6;
+  background: var(--gold);
+  clip-path: url(#jharokha);
+  padding: 3px;
+}
+.jharokha-in {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  clip-path: url(#jharokha);
+  background: linear-gradient(oklch(0.84 0.07 76), oklch(0.93 0.035 86) 75%);
+}
+.jharokha-in img {
+  width: 100%;
+  padding: 0 5% 9%;
+  mix-blend-mode: multiply;
+}
+.jharokha-in[data-fill="true"] {
+  align-items: center;
+}
+.jharokha-in[data-fill="true"] img {
+  max-width: none;
+  width: 124%;
+  margin: 24% -12% 0;
+  padding: 0;
+}
+.moment-time {
+  font-family: var(--font-display);
+  font-size: clamp(3.1rem, 14vw, 7rem);
+  line-height: 1;
+  margin-bottom: 0.7rem;
+  font-variant-numeric: lining-nums;
+  color: var(--maroon);
+}
+.moment-time small {
+  margin-left: 0.25rem;
+  font-family: var(--font-text);
+  font-size: 1.05rem;
+}
+@media (min-width: 768px) {
+  .moments {
+    gap: 5rem;
+  }
+  .moments-garland {
+    width: 40px;
+    margin-left: -20px;
+    background-size: 40px auto;
+  }
+  .moment {
+    gap: 8rem;
+  }
+  .jharokha {
+    width: min(100%, 24rem);
+  }
+  .moment:nth-child(even) .jharokha {
+    justify-self: end;
+  }
+}
+
+.venue-name {
+  max-width: 13em;
+  margin: 0.6rem auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 11vw, 5.6rem);
+  line-height: 1.02;
+  color: var(--maroon);
+  text-wrap: balance;
+}
+.seal-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.8rem 0.7rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  outline: 1px solid var(--primary);
+  outline-offset: 4px;
+  cursor: pointer;
+  transition: outline-offset 0.25s;
+}
+.seal-button svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: -0.2rem;
+}
+.seal-button:hover {
+  outline-offset: 7px;
+}
+.text-link {
+  padding: 0.5rem 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.text-link:hover {
+  color: var(--maroon);
+}
+
+.hosts {
+  max-width: 54rem;
+  margin: 2.25rem auto 0;
+}
+.hosts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.1rem 2rem;
+  padding: 1rem 0 0.8rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--gold) 45%, transparent);
+}
+.notes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem 3rem;
+  margin-top: 3rem;
+}
+.note {
+  --tilt: -2.5deg;
+  width: min(100%, 21rem);
+  padding: 1.7rem 1.6rem 1.4rem;
+  background: var(--card);
+  color: var(--foreground);
+  font-family: var(--font-note);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  box-shadow: 0 1rem 2rem oklch(0 0 0 / 0.3);
+}
+.note + .note {
+  --tilt: 3deg;
+}
+.note blockquote {
+  font-size: 1.95rem;
+  line-height: 1.15;
+  color: var(--maroon);
+}
+.note p {
+  margin-top: 0.6rem;
+}
+.note figcaption {
+  margin-top: 0.9rem;
+  text-align: right;
+}
+
+.closing {
+  overflow: hidden;
+}
+.closing-lake {
+  width: max(100%, 56rem);
+  max-width: none;
+  margin: -15rem 50% 0;
+  translate: -50%;
+  mask-image: linear-gradient(transparent 12%, oklch(0 0 0) 50%);
+}
+@media (min-width: 900px) {
+  .closing-lake {
+    margin-top: -26vw;
+  }
+}
+.music {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--maroon-deep);
+  color: var(--gold-pale);
+  border: 1px solid var(--gold);
+  cursor: pointer;
+}
+.music svg {
+  width: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .portal-scene {
+    transform: none;
+  }
+  .portal[data-open="true"] {
+    height: 150svh;
+  }
+}
+
