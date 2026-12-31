@@ -95,7 +95,7 @@ function Index() {
         }}
       />
       {open && <Petals />}
-      <div inert={!open}>
+    <div inert={!open} style={{ display: open ? "block" : "none" }}>
         <Blessing />
         <Couple />
         <Families />
