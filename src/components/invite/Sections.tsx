@@ -144,7 +144,7 @@ const moments = [
   },
   {
     time: "5:30",
-    until: "to 9:30",
+    until: "to 10:30",
     gu: "સ્વરૂચી ભોજન",
     en: "Dinner, with Chovihar arrangement",
     art: thali,
